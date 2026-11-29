@@ -191,6 +191,58 @@ test('init with an unreachable MongoDB uri still reaches ready', async () => {
 	await UNREACH.stop();
 });
 
+// a fake MongoDB client for the drain tests: insertOne hands back a deferred promise the test settles by hand,
+// and every settled write and the close are pushed to events so the test can check the order.
+const fakeClient = (events, writes) => ({
+	db: () => ({
+		collection: type => ({
+			insertOne: packet => {
+				let release, fail;
+				const write = new Promise((res, rej) => {release = res; fail = rej;});
+				writes.push({type, packet, release, fail});
+				return write.finally(() => events.push(`write:${packet.id.uid}`));
+			},
+		}),
+	}),
+	close: async () => {events.push('close');},
+});
+const tick = (ms = 50) => new Promise(r => setTimeout(r, ms));
+
+test('onStop waits for a pending write_log before client.close', async () => {
+	assert.equal(pkg.data.vars.pending, false, 'vars.pending starts false in the package');
+	const {default: DRAIN} = await import('./index.js?drain');
+	await DRAIN.init(client(pkg.VLA, false));
+	assert.ok(DRAIN.vars.pending instanceof Set, 'onReady makes vars.pending a Set');
+	const events = [], writes = [];
+	DRAIN.modules.client = fakeClient(events, writes);
+	const logged = DRAIN.func.write_log('finish', {id: {uid: 'drain-write-1'}, content: 'in flight'});
+	assert.equal(DRAIN.vars.pending.size, 1, 'the in-flight write is tracked');
+	const stopped = DRAIN.stop();
+	await tick();
+	assert.deepEqual(events, [], 'client.close waits while the write is pending');
+	writes[0].release({acknowledged: true});
+	assert.equal((await logged).acknowledged, true, 'the write finishes');
+	const data = await stopped;
+	assert.deepEqual(events, ['write:drain-write-1', 'close'], 'the write settles before client.close');
+	assert.equal(data.key, 'shutdown', 'the chain still ends on shutdown');
+});
+
+test('a failed pending write_log does not block client.close', async () => {
+	const {default: DRAIN} = await import('./index.js?drainfail');
+	await DRAIN.init(client(pkg.VLA, false));
+	const events = [], writes = [];
+	DRAIN.modules.client = fakeClient(events, writes);
+	const logged = DRAIN.func.write_log('complete', {id: {uid: 'drain-fail-1'}, content: 'in flight'});
+	const stopped = DRAIN.stop();
+	await tick();
+	assert.deepEqual(events, [], 'client.close waits while the write is pending');
+	writes[0].fail(new Error('fake write failure'));
+	await assert.rejects(logged, /fake write failure/, 'write_log fails loudly through onError');
+	const data = await stopped;
+	assert.deepEqual(events, ['write:drain-fail-1', 'close'], 'client.close still runs after the failed write');
+	assert.equal(data.key, 'shutdown');
+});
+
 test('write_log inserts a document into the finish collection', {skip: MONGO_SKIP}, async () => {
 	const payload = {id: {uid: 'write-log-test-1'}, content: 'hello security', created: Date.now()};
 	const ans = await SECURITY.func.write_log('finish', payload);

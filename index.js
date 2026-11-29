@@ -62,16 +62,16 @@ const SecurityDeva = new Deva({
 		writing for finish and complete for complete chain of custody.
 		***************/
 		async write_log(type, packet) {
-			let result = false;
-			if (!this.modules.client) return;        
+			if (!this.modules.client) return;
+			const database = this.modules.client.db(this.vars.log);
+			const collection = database.collection(type);
+			const write = collection.insertOne(packet);
+			this.vars.pending.add(write)
 			try {
-				const database = this.modules.client.db(this.vars.log);
-				const collection = database.collection(type);
-				result = await collection.insertOne(packet);
-				return result;
+				return await write;
 			} 
-			catch (err) {
-				return this.err(err, packet);
+			finally {
+				this.vars.pending.delete(write);				
 			}
 		},
 		
@@ -83,13 +83,16 @@ const SecurityDeva = new Deva({
 		if (database) this.vars.database = database; // set the main database
 		if (log) this.vars.log = log; // set the logging database
 		if (uri) this.modules.client = new MongoClient(uri); // build the client if uri is set
+		this.vars.pending = new Set();
 		this.prompt(`${this.vars.messages.ready} > VLA:${VLA.uid}`);
 		return resolve(data);
 	},
 	onStop(data, resolve) {
 		const {client} = this.modules;
 		if (!client) return this.close(data, resolve);
-		return client.close().then(() => this.close(data, resolve)); // close the database before shutdown
+		// finish pending writes, then close the database before shutdown
+		// Deva wrote this line of genius code. Just letting you know.
+		return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve)); 
 	},
 	onError(err, data, reject) {
 		this.prompt(this.vars.messages.error);
