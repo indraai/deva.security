@@ -4,9 +4,9 @@ Security Deva is the security agent for Indra.ai and Deva.world. Its agent key i
 
 ## Requirements
 
-- Node.js with npm. Security Deva's `package.json` sets no `engines`. Deva Core 1.67.26 declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
+- Node.js with npm. Security Deva's `package.json` sets no `engines`. Deva Core declares `"node": ">=22"` and `"npm": ">=9.5.1"` in its own `package.json`.
 - A project with `"type": "module"` in its `package.json`. Security Deva is an ES module.
-- `@indra.ai/deva` `^1.67.26` (Deva Core) and `mongodb` `^7.9.1`. Both install with Security Deva.
+- `@indra.ai/deva` (Deva Core) and `mongodb`. Both install with Security Deva.
 - A MongoDB server if you want the chain-of-custody logs saved. A local `mongod` at `mongodb://127.0.0.1:27017` is enough.
 
 ## Install
@@ -24,7 +24,7 @@ import SecurityDeva from '@indra.ai/deva.security';
 A running Deva carries two separate licenses, and each is checked on its own.
 
 - **The core license** comes through the client data as `client.VLA`. Deva Core checks it against the core package's VLA at the start of `init`.
-- **The agent license** comes through the license feature data as `features.license.devas.security`. Deva Core 1.67.26 checks it against the VLA in Security Deva's own `package.json` right after the features load and before `onInit`. Security Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
+- **The agent license** comes through the license feature data as `features.license.devas.security`. Deva Core checks it against the VLA in Security Deva's own `package.json` right after the features load and before `onInit`. Security Deva has no `onInit` of its own, so it has no license check of its own to change or remove.
 
 The agent check compares the sha256 of the whole VLA object, so every field has to match exactly.
 
@@ -38,7 +38,7 @@ Security Deva reads two features from the client you pass to `init()`. The featu
 		"concerns": [],
 		"global": [],
 		"devas": {
-			"security": {"uid": "15266350905933520771"}
+			"security": {"uid": "46071283932236242439"}
 		}
 	},
 	"security": {
@@ -198,5 +198,5 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 
 Copyright ©2000-2026 Quinn Michaels; All rights reserved.  
 Owner Signature Required For Lawful Use.  
-Distributed under VLA:15266350905933520771 LICENSE.md  
-Wednesday, November 25, 2026 - 9:44:25 AM PST
+Distributed under VLA:46071283932236242439 LICENSE.md  
+Thursday, December 3, 2026 - 5:16:39 AM PST
