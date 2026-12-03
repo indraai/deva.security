@@ -1,5 +1,7 @@
 # Security Deva
 
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva.security)](https://www.npmjs.com/package/@indra.ai/deva.security) [![Tests](https://github.com/indraai/deva.security/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva.security/actions/workflows/test.yml)
+
 Security Deva is the security agent for Indra.ai and Deva.world. Its agent key is `security`. It keeps a chain-of-custody log of `devacore:finish` and `devacore:complete` packets in a MongoDB log database, and it ships the security feature methods that the feature loader binds at runtime: `uid`, `sign`, `hash`, `encrypt`, `decrypt`, `date`, and `time`. Commands talk to it directly with `/uid` or, from another Deva, with `#security uid`.
 
 ## Requirements
