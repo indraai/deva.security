@@ -177,7 +177,7 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 - `onReady` reads mongo from `this.security()`, not from another Deva
 - `init` with an unreachable MongoDB uri still reaches ready
 - `write_log` inserts a document into the `finish` collection (MongoDB)
-- `write_log` returns `undefined` and skips the write when no MongoDB client is built.
+- `write_log` returns `undefined` and skips the write when no MongoDB client is built
 - a stop and `init` restart builds a new MongoClient and can write_log again (MongoDB)
 - security stops through the full chain
 - security refuses to start with a bad agent VLA
