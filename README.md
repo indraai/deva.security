@@ -95,7 +95,7 @@ To shut it down:
 await SecurityDeva.stop();
 ```
 
-`onStop` closes the MongoDB client, if there is one, then calls `client.close(data, resolve)`. If there is no client, it calls `this.close(data, resolve)` directly. A stopped Deva can start again. Call `init()` again with a client that passes the license check. Security Deva builds a new MongoDB client in `onReady`.
+`onStop` waits for pending `write_log` calls to settle, closes the Mongo client with `client.close()`, then calls `this.close(data, resolve)`. A stopped Deva can start again. Call `init()` again with a client that passes the license check. Security Deva builds a new MongoDB client in `onReady`.
 
 ## When Security Deva refuses to start
 
@@ -125,7 +125,7 @@ Talk to Security Deva with `/uid` when it is the current agent, or with `#securi
 
 | Func | What it does |
 | --- | --- |
-| `write_log` | Inserts `packet` into collection `type` in `this.vars.log`, using the one `MongoClient` in `this.modules.client`. It returns the `insertOne` result. The `devacore:finish` and `devacore:complete` listeners call it with `'finish'` and `'complete'` when the Deva is active. There is no try/catch in `func.write_log`; a missing client or a failed insert throws. |
+| `write_log` | Inserts `packet` into collection `type` in `this.vars.log`, using the one `MongoClient` in `this.modules.client`. It returns the `insertOne` result. The `devacore:finish` and `devacore:complete` listeners call it with `'finish'` and `'complete'` when the Deva is active. There is no try/catch in `func.write_log`; If no client is built, `write_log` returns without writing. |
 
 ## Feature methods
 
@@ -143,7 +143,7 @@ Help lives in Feecting files. `help/main.feecting` is the main help page, with t
 | `uid`, `sign`, `hash`, `encrypt`, `decrypt`, `date`, `time` | feature methods | The commands in `feature/methods.js`, bound at runtime. |
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onReady` | lifecycle | Builds the MongoDB client from the security feature's `global.mongo` and prompts the ready message. |
-| `onStop` | lifecycle | Closes the MongoDB client, if there is one, then calls `this.close(data, resolve)`. |
+| `onStop` | lifecycle | On stop, pending writes are drained with `Promise.allSettled` before the client closes, so a failed write does not block the close. |
 | `modules.client` | module | The `MongoClient`, set in `onReady` when a `uri` is given. |
 
 The `vars` in `package.json` hold the prompt `messages`, the `@SECURITY` trigger, and context labels. `this.vars.database` and `this.vars.log` are set in `onReady` from `global.mongo.database` and `global.mongo.log`. The `devacore:finish` and `devacore:complete` listeners copy the packet and pass it to `write_log` when `this._active` is true.
@@ -162,7 +162,7 @@ The tests use `mongodb://127.0.0.1:27017` by default. To use another server, set
 MONGO_URI="mongodb://127.0.0.1:27018" node --test
 ```
 
-The tests always write to their own databases, `deva_security_test` and `deva_security_log_test`, and drop them when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the MongoDB insert tests are skipped with a message and the rest still run, including the check that `write_log` rejects when no MongoDB client is built, and the check that `init` with `MONGO_URI=mongodb://127.0.0.1:1` still reaches ready.
+The tests always write to their own databases, `deva_security_test` and `deva_security_log_test`, and drop them when they finish. Only the server can change, so the cleanup never touches another database. If MongoDB can't be reached, the MongoDB insert tests are skipped with a message and the rest still run, including the check that `write_log` returns `undefined` and skips the write when no client is built, and the check that `init` with `MONGO_URI=mongodb://127.0.0.1:1` still reaches ready.
 
 The tests build a stub client in code from the core VLA in `@indra.ai/deva/package.json` and the VLA in this package's `package.json`, so no client file is needed. They cover:
 
