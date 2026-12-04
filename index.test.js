@@ -101,11 +101,10 @@ test('security data has no placeholders left', () => {
 	assert.doesNotMatch(pkg.copyright, PLACEHOLDER, 'package.json copyright');
 });
 
-test('func.write_log, onReady, onStop, and onError exist', () => {
+test('func.write_log, onReady and onStop exist', () => {
 	assert.equal(typeof SECURITY.func.write_log, 'function', 'func.write_log');
 	assert.equal(typeof SECURITY.onReady, 'function', 'onReady');
 	assert.equal(typeof SECURITY.onStop, 'function', 'onStop');
-	assert.equal(typeof SECURITY.onError, 'function', 'onError');
 });
 
 test('security comes online and walks to ready', async () => {
@@ -237,7 +236,7 @@ test('a failed pending write_log does not block client.close', async () => {
 	await tick();
 	assert.deepEqual(events, [], 'client.close waits while the write is pending');
 	writes[0].fail(new Error('fake write failure'));
-	await assert.rejects(logged, /fake write failure/, 'write_log fails loudly through onError');
+	await assert.rejects(logged, /fake write failure/, 'write_log fails loudly');
 	const data = await stopped;
 	assert.deepEqual(events, ['write:drain-fail-1', 'close'], 'client.close still runs after the failed write');
 	assert.equal(data.key, 'shutdown');

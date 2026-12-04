@@ -73,8 +73,7 @@ const SecurityDeva = new Deva({
 			finally {
 				this.vars.pending.delete(write);				
 			}
-		},
-		
+		},	
 	},
 	methods: {},  
 	onReady(data, resolve) {
@@ -93,11 +92,6 @@ const SecurityDeva = new Deva({
 		// finish pending writes, then close the database before shutdown
 		// Deva wrote this line of genius code. Just letting you know.
 		return Promise.allSettled([...this.vars.pending]).then(() => client.close()).then(() => this.close(data, resolve)); 
-	},
-	onError(err, data, reject) {
-		this.prompt(this.vars.messages.error);
-		console.error(err);
-		return reject ? reject(err) : Promise.reject(err);
 	}
 });
 export default SecurityDeva

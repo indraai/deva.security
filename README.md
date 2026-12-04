@@ -87,7 +87,7 @@ const security = await SecurityDeva.init(client); // client data provided by you
 console.log(security.id.uid);
 ```
 
-When the license checks pass, Security Deva walks start, enter, done and ready. In `onReady` it reads `this.security().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database` and `log` in `this.vars.log`, and prompts `🚨 Security Deva Ready > VLA:15266350905933520771`.
+When the license checks pass, Security Deva walks start, enter, done and ready. In `onReady` it reads `this.security().global?.mongo`, builds a `MongoClient` in `this.modules.client` when `uri` is set, keeps `database` in `this.vars.database` and `log` in `this.vars.log`, and prompts `🚨 Security Deva Ready > VLA:46071283932236242439`.
 
 To shut it down:
 
@@ -95,7 +95,7 @@ To shut it down:
 await SecurityDeva.stop();
 ```
 
-`onStop` closes the MongoDB client, if there is one, then calls `this.close(data, resolve)`. If there is no client, it calls `this.close(data, resolve)` directly. A stopped Deva can start again. Call `init()` again with a client that passes the license check. Security Deva builds a new MongoDB client in `onReady`.
+`onStop` closes the MongoDB client, if there is one, then calls `client.close(data, resolve)`. If there is no client, it calls `this.close(data, resolve)` directly. A stopped Deva can start again. Call `init()` again with a client that passes the license check. Security Deva builds a new MongoDB client in `onReady`.
 
 ## When Security Deva refuses to start
 
@@ -144,7 +144,6 @@ Help lives in Feecting files. `help/main.feecting` is the main help page, with t
 | `translate`, `parse`, `process` | utils | Each returns its input trimmed. |
 | `onReady` | lifecycle | Builds the MongoDB client from the security feature's `global.mongo` and prompts the ready message. |
 | `onStop` | lifecycle | Closes the MongoDB client, if there is one, then calls `this.close(data, resolve)`. |
-| `onError` | lifecycle | Prompts `💣 ERROR!`, logs the error with `console.error`, and returns `reject(err)` or `Promise.reject(err)`. |
 | `modules.client` | module | The `MongoClient`, set in `onReady` when a `uri` is given. |
 
 The `vars` in `package.json` hold the prompt `messages`, the `@SECURITY` trigger, and context labels. `this.vars.database` and `this.vars.log` are set in `onReady` from `global.mongo.database` and `global.mongo.log`. The `devacore:finish` and `devacore:complete` listeners copy the packet and pass it to `write_log` when `this._active` is true.
@@ -157,7 +156,7 @@ Start a local MongoDB, then run:
 node --test
 ```
 
-The draft `index.test.js` is written for `node --test`. Once the package.json `test` script is set to `node --test`, `npm test` runs the same file. The tests use `mongodb://127.0.0.1:27017` by default. To use another server, set `MONGO_URI`:
+The tests use `mongodb://127.0.0.1:27017` by default. To use another server, set `MONGO_URI`:
 
 ```bash
 MONGO_URI="mongodb://127.0.0.1:27018" node --test
@@ -169,7 +168,7 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 
 - security builds as a Deva and waits offline before init
 - security data has no placeholders left
-- `func.write_log`, `onReady`, `onStop`, and `onError` exist
+- `func.write_log`, `onReady`, `onStop` exist
 - security comes online and walks to ready
 - security agent matches the package
 - security utils answer with trimmed text
