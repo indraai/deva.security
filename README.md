@@ -125,7 +125,7 @@ Talk to Security Deva with `/uid` when it is the current agent, or with `#securi
 
 | Func | What it does |
 | --- | --- |
-| `write_log` | Inserts `packet` into collection `type` in `this.vars.log`, using the one `MongoClient` in `this.modules.client`. It returns the `insertOne` result. The `devacore:finish` and `devacore:complete` listeners call it with `'finish'` and `'complete'` when the Deva is active. There is no try/catch in `func.write_log`; If no client is built, `write_log` returns without writing. |
+| `write_log` | Inserts `packet` into collection `type` in `this.vars.log`, using the one `MongoClient` in `this.modules.client`. It returns the `insertOne` result. The `devacore:finish` and `devacore:complete` listeners call it with `'finish'` and `'complete'` when the Deva is active. There is no try/catch in `func.write_log`; if no client is built, `write_log` returns without writing. |
 
 ## Feature methods
 
@@ -177,10 +177,12 @@ The tests build a stub client in code from the core VLA in `@indra.ai/deva/packa
 - `onReady` reads mongo from `this.security()`, not from another Deva
 - `init` with an unreachable MongoDB uri still reaches ready
 - `write_log` inserts a document into the `finish` collection (MongoDB)
-- `write_log` rejects when no MongoDB client is built
+- `write_log` returns `undefined` and skips the write when no MongoDB client is built.
 - a stop and `init` restart builds a new MongoClient and can write_log again (MongoDB)
 - security stops through the full chain
 - security refuses to start with a bad agent VLA
+- `onStop` waits for a pending `write_log` before client.close
+- a failed pending `write_log` does not block `client.close`
 
 ## Files
 
