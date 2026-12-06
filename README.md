@@ -112,7 +112,6 @@ Talk to Security Deva with `/uid` when it is the current agent, or with `#securi
 
 | Command | What it does |
 | --- | --- |
-| `/security` | Calls `this.methods.sign('security', 'default', packet)` and returns that result. |
 | `/uid` | Builds a system uid with `this.uid()`, formats it as a Feecting license block, and asks Feecting to parse it. It returns `{text, html, data}`, where `data` is the uid object. A first parameter of a truthy value, from `packet.q.meta.params[1]`, also appends the uid as JSON. |
 | `/sign` | Calls `this.sign(packet)`, formats the signature as a Feecting block, and asks Feecting to parse it. It returns `{text, html, data}`. |
 | `/hash` | Hashes `packet.q.text` with `this.hash`. The algorithm is `packet.q.meta.params[1]`, or `personal.hash`, or `global.hash` from `this.security()`. It asks Feecting to parse the result and returns `{text, html, data}`. |
