@@ -10,13 +10,12 @@ export default {
 	/**************
 	method: uid
 	params: packet
-	describe: Return a system id to the user from the Log Buddy.
+	describe: Return a system id to the user from the feature method.
 	***************/
 	async uid(packet) {
 		return new Promise((resolve, reject) => {
 			const uuid = packet.q.text ? true : false
 			const id = this.uid(uuid);
-			this.context('uid', packet.id.uid);
 			this.feature('security', `uid:${id.uid}`);
 			this.zone('security', `uid:${id.uid}`);
 			this.belief('security', `uid:${id.uid}`)
@@ -63,6 +62,59 @@ export default {
 			this.question(`${this.askChr}feecting parse ${text.join('\n')}`, {vars:this.vars}).then(parsed => {
 				this.belief('vedic', `uid:${packet.id.uid}`);
 				this.action('resolve', `uid:${packet.id.uid}`);
+				return resolve({
+					text: parsed.a.text,
+					html: parsed.a.html,
+					data: id,
+				});        
+			}).catch(err => {
+				return this.err(err, packet, reject);
+			});
+		});
+	},
+	/**************
+	method: checkpoint
+	params: packet
+	describe: Return a security checkpoint to the user from the feature method.
+	***************/
+	async checkpoint(packet) {
+		return new Promise((resolve, reject) => {
+			const {id, q} = packet;
+			const note = q.text ? q.text : '';
+			this.feature('security', `checkpoint:${id.uid}`);
+			this.belief('security', `checkpoint:${id.uid}`)
+			this.zone('security', `checkpoint:${id.uid}`);
+			this.action('method', `checkpoint:${id.uid}`);
+			this.state('pending', `checkpoint:${id.uid}`);
+
+			const agent = this.agent();
+			const {key} = agent;
+
+			const client = this.client();
+											
+			const tail = `${key}:checkpoint:${id.uid}`;
+
+			this.state('set', `${key}:checkpoint:text:${id.uid}`); // set state set
+			const text = [
+				`${this.box.begin}:om:${tail}`,
+				`id: ${id.uid}`,
+				`checkpoint: `,
+				`entity: ${client.profile.name}`,
+				`client: ${id.client}`,
+				`time: ${id.iso}`,
+				`prev: `,
+				`next: `,
+				`tokens: `,
+				`status: `,
+				`note: ${note}`,
+				`${this.box.end}:om:${tail}`,
+			];
+			
+			this.question(`${this.askChr}feecting parse ${text.join('\n')}`, {vars:this.vars}).then(parsed => {
+				this.belief('vedic', `checkpoint:${packet.id.uid}`);
+				this.action('resolve', `checkpoint:${packet.id.uid}`);
+				this.state('valid', `checkpoint:${packet.id.uid}`);
+				this.intent('good', `checkpoint:${packet.id.uid}`);
 				return resolve({
 					text: parsed.a.text,
 					html: parsed.a.html,
