@@ -25,7 +25,7 @@ const DIR = dirname(fileURLToPath(import.meta.url));
 const STAGES = ['start', 'enter', 'done', 'ready'];
 const TIERS = ['md5', 'sha256', 'sha512'];
 const PLACEHOLDER = /::[a-z-]+::|\{\{profile\.[a-z]+\}\}/;
-const FEATURE_KEYS = ['uid', 'sign', 'hash', 'encrypt', 'decrypt', 'date', 'time'];
+const FEATURE_KEYS = ['uid', 'checkpoint', 'sign', 'hash', 'encrypt', 'decrypt', 'date', 'time'];
 
 // test databases: the uri can change, the names are fixed so the after hook only ever drops the test databases.
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
