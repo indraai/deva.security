@@ -94,31 +94,50 @@ export default {
 			
 			const tail = `${key}:checkpoint:${id.uid}`;
 
-			this.state('set', `${key}:checkpoint:text:${id.uid}`); // set state set
+			this.state('set', `${key}:checkpoint:data:${id.uid}`); // set state set
+			const data = {
+				id: id.uid,
+				checkpoint: '',
+				entity: client.profile.name,
+				client: client.sha256,
+				time: id.iso,
+				prev: '',
+				next: '',
+				tokens: '',
+				status: '',
+				note,
+			};
+			const data_stamped = this._stamp(data);
+			
+			this.state('set', `${key}:checkpoint:text:${data_stamped.id}`); // set state set
 			const text = [
 				`${this.box.begin}:om:${tail}`,
-				`id: ${id.uid}`,
-				`checkpoint: `,
-				`entity: ${client.profile.name}`,
-				`client: ${client.sha256}`,
-				`time: ${id.iso}`,
-				`prev: `,
-				`next: `,
-				`tokens: `,
-				`status: `,
-				`note: ${note}`,
+				`id: ${data_stamped.id}`,
+				`checkpoint: ${data_stamped.checkpoint}`,
+				`entity: ${data_stamped.entity}`,
+				`client: ${data_stamped.client}`,
+				`time: ${data_stamped.time}`,
+				`prev: ${data_stamped.prev}`,
+				`next: ${data_stamped.next}`,
+				`tokens: ${data_stamped.tokens}`,
+				`status: ${data_stamped.status}`,
+				`note: ${data_stamped.note}`,
 				`${this.box.end}:om:${tail}`,
 			];
 			
 			this.question(`${this.askChr}feecting parse ${text.join('\n')}`, {vars:this.vars}).then(parsed => {
-				this.belief('vedic', `checkpoint:${packet.id.uid}`);
-				this.action('resolve', `checkpoint:${packet.id.uid}`);
-				this.state('valid', `checkpoint:${packet.id.uid}`);
-				this.intent('good', `checkpoint:${packet.id.uid}`);
+				
+				this.action('talk', `${key}:checkpoint:${data_stamped.id}`); // set action talk
+				this.talk(`${key}:checkpoint`, data_stamped);
+
+				this.belief('vedic', `checkpoint:${data_stamped.id}`);
+				this.action('resolve', `checkpoint:${data_stamped.id}`);
+				this.state('valid', `checkpoint:${data_stamped.id}`);
+				this.intent('good', `checkpoint:${data_stamped.id}`);				
 				return resolve({
 					text: parsed.a.text,
 					html: parsed.a.html,
-					data: id,
+					data: data_stamped,
 				});        
 			}).catch(err => {
 				return this.err(err, packet, reject);
