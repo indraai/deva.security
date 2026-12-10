@@ -91,7 +91,7 @@ export default {
 			const {key} = agent;
 
 			const client = this.client();
-											
+			
 			const tail = `${key}:checkpoint:${id.uid}`;
 
 			this.state('set', `${key}:checkpoint:text:${id.uid}`); // set state set
@@ -100,7 +100,7 @@ export default {
 				`id: ${id.uid}`,
 				`checkpoint: `,
 				`entity: ${client.profile.name}`,
-				`client: ${id.client}`,
+				`client: ${client.sha256}`,
 				`time: ${id.iso}`,
 				`prev: `,
 				`next: `,
