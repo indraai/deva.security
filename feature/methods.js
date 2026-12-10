@@ -81,6 +81,8 @@ export default {
 		return new Promise((resolve, reject) => {
 			const {id, q} = packet;
 			const note = q.text ? q.text : '';
+			const qdata = q.data || {};
+			
 			this.feature('security', `checkpoint:${id.uid}`);
 			this.belief('security', `checkpoint:${id.uid}`)
 			this.zone('security', `checkpoint:${id.uid}`);
@@ -97,14 +99,14 @@ export default {
 			this.state('set', `${key}:checkpoint:data:${id.uid}`); // set state set
 			const data = {
 				id: id.uid,
-				checkpoint: '',
+				checkpoint: qdata.checkpoint || '',
 				entity: client.profile.name,
 				client: client.sha256,
 				time: id.iso,
-				prev: '',
-				next: '',
-				tokens: '',
-				status: '',
+				prev: qdata.prev || '',
+				next: qdata.next || '',
+				tokens: qdata.tokens || '',
+				status: qdata.status || '',
 				note,
 			};
 			const data_stamped = this._stamp(data);
