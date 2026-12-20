@@ -41,15 +41,15 @@ const SecurityDeva = new Deva({
 		process(input) {return input.trim();}
 	},
 	listeners: {
+		// log the question in intake
+		'devacore.intake'(packet) {
+			if (!this._active) return;
+			this.func.write_log('intake', this.lib.copy(packet));		
+		},
 		// log the answer on finish
 		'devacore:finish'(packet) {
 			if (!this._active) return;
 			this.func.write_log('finish', this.lib.copy(packet));
-		},
-		// log the answer on complete
-		'devacore:complete'(packet) {
-			if (!this._active) return;
-			this.func.write_log('complete', this.lib.copy(packet));
 		},
 	},
 	modules: {},

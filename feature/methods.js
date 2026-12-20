@@ -18,7 +18,6 @@ export default {
 			const id = this.uid(uuid);
 			this.feature('security', `uid:${id.uid}`);
 			this.zone('security', `uid:${id.uid}`);
-			this.belief('security', `uid:${id.uid}`)
 
 			const agent = this.agent();
 			const {key} = agent;
