@@ -42,7 +42,7 @@ const SecurityDeva = new Deva({
 	},
 	listeners: {
 		// log the question in intake
-		'devacore.intake'(packet) {
+		'devacore:intake'(packet) {
 			if (!this._active) return;
 			this.func.write_log('intake', this.lib.copy(packet));		
 		},
