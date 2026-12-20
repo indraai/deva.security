@@ -79,6 +79,16 @@ const client = (agentVLA = pkg.VLA, useMongo = true, uri = MONGO_URI, methods = 
 	},
 });
 
+// poll for a document written by a fire-and-forget listener.
+async function findDoc(database, collection, query, tries = 30) {
+	for (let i = 0; i < tries; i++) {
+		const doc = await mongo.db(database).collection(collection).findOne(query);
+		if (doc) return doc;
+		await new Promise(r => setTimeout(r, 100));
+	}
+	return null;
+}
+
 let securityClient = false; // Security Deva's own MongoClient, kept so the after hook can close it.
 
 after(async () => {
@@ -101,8 +111,10 @@ test('security data has no placeholders left', () => {
 	assert.doesNotMatch(pkg.copyright, PLACEHOLDER, 'package.json copyright');
 });
 
-test('func.write_log, onReady and onStop exist', () => {
+test('func.write_log, listeners, onReady and onStop exist', () => {
 	assert.equal(typeof SECURITY.func.write_log, 'function', 'func.write_log');
+	assert.equal(typeof SECURITY.listeners['devacore:intake'], 'function', 'listeners devacore:intake');
+	assert.equal(typeof SECURITY.listeners['devacore:finish'], 'function', 'listeners devacore:finish');
 	assert.equal(typeof SECURITY.onReady, 'function', 'onReady');
 	assert.equal(typeof SECURITY.onStop, 'function', 'onStop');
 });
@@ -231,7 +243,7 @@ test('a failed pending write_log does not block client.close', async () => {
 	await DRAIN.init(client(pkg.VLA, false));
 	const events = [], writes = [];
 	DRAIN.modules.client = fakeClient(events, writes);
-	const logged = DRAIN.func.write_log('complete', {id: {uid: 'drain-fail-1'}, content: 'in flight'});
+	const logged = DRAIN.func.write_log('intake', {id: {uid: 'drain-fail-1'}, content: 'in flight'});
 	const stopped = DRAIN.stop();
 	await tick();
 	assert.deepEqual(events, [], 'client.close waits while the write is pending');
@@ -242,12 +254,27 @@ test('a failed pending write_log does not block client.close', async () => {
 	assert.equal(data.key, 'shutdown');
 });
 
-test('write_log inserts a document into the finish collection', {skip: MONGO_SKIP}, async () => {
-	const payload = {id: {uid: 'write-log-test-1'}, content: 'hello security', created: Date.now()};
-	const ans = await SECURITY.func.write_log('finish', payload);
-	assert.equal(ans.acknowledged, true);
-	const doc = await mongo.db(SECURITY_LOG).collection('finish').findOne({'id.uid': 'write-log-test-1'});
-	assert.equal(doc?.content, 'hello security');
+test('write_log writes intake and finish packets to the log database', {skip: MONGO_SKIP}, async () => {
+	const intake = {id: {uid: 'write-log-intake-1'}, content: 'intake log', created: Date.now()};
+	const finish = {id: {uid: 'write-log-finish-1'}, content: 'finish log', created: Date.now()};
+	const inRes = await SECURITY.func.write_log('intake', intake);
+	const finRes = await SECURITY.func.write_log('finish', finish);
+	assert.equal(inRes.acknowledged, true);
+	assert.equal(finRes.acknowledged, true);
+	const inDoc = await mongo.db(SECURITY_LOG).collection('intake').findOne({'id.uid': 'write-log-intake-1'});
+	const finDoc = await mongo.db(SECURITY_LOG).collection('finish').findOne({'id.uid': 'write-log-finish-1'});
+	assert.equal(inDoc?.content, 'intake log');
+	assert.equal(finDoc?.content, 'finish log');
+});
+
+// the intake and finish listeners call write_log without awaiting it, so the test polls for the documents.
+test('devacore intake and finish listeners write to the log database', {skip: MONGO_SKIP}, async () => {
+	SECURITY.talk('devacore:intake', {id: {uid: 'listener-intake-1'}, content: 'listener intake'});
+	SECURITY.talk('devacore:finish', {id: {uid: 'listener-finish-1'}, content: 'listener finish'});
+	const inDoc = await findDoc(SECURITY_LOG, 'intake', {'id.uid': 'listener-intake-1'});
+	const finDoc = await findDoc(SECURITY_LOG, 'finish', {'id.uid': 'listener-finish-1'});
+	assert.equal(inDoc?.content, 'listener intake');
+	assert.equal(finDoc?.content, 'listener finish');
 });
 
 // runs in a child process with a fresh Security Deva and no database, so it does not
@@ -287,9 +314,9 @@ test('a stop and init restart builds a new MongoClient and can write_log again',
 	assert.notEqual(SECURITY.modules.client, before, 'the MongoClient is new');
 	securityClient = SECURITY.modules.client;
 	const payload = {id: {uid: 'write-log-restart-1'}, content: 'after restart', created: Date.now()};
-	const ans = await SECURITY.func.write_log('complete', payload);
+	const ans = await SECURITY.func.write_log('intake', payload);
 	assert.equal(ans.acknowledged, true);
-	const doc = await mongo.db(SECURITY_LOG).collection('complete').findOne({'id.uid': 'write-log-restart-1'});
+	const doc = await mongo.db(SECURITY_LOG).collection('intake').findOne({'id.uid': 'write-log-restart-1'});
 	assert.equal(doc?.content, 'after restart');
 });
 
