@@ -72,8 +72,8 @@
   },
   "homepage": "https://deva.world/devas/security",
   "dependencies": {
-    "@indra.ai/deva": "^1.68.38",
-    "mongodb": "^7.10.1"
+    "@indra.ai/deva": "^1.68.42",
+    "mongodb": "^8.0.0"
   },
   "eslintConfig": {
     "parserOptions": {
