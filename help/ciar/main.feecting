@@ -35,7 +35,7 @@ const: #TERRORISM = DoD Dictionary (JP 3-07.2) > The calculated use of unlawful 
 
 const: #ITO = International Terrorist Organization > A foreign-based or transnational group (included under #FIE in DoDD 5240.06) that conducts, supports, or threatens #TERRORISM across national boundaries to advance political, religious, or ideological goals.
 
-const: #AHI = Anomalous Hewalth Incident
+const: #AHI = Anomalous Health Incident
 
 ## Core Concerns 
 - Intelligence entities
@@ -225,17 +225,17 @@ remember: It is not your job to investigate, but it is your responsibility to re
 
 ## Requirements
 
-- Report all #FIE threatss
-- Dod Personnel should report to their #CI Element, Supporting #MDCO
+- Report all #FIE threats
+- - DoD Personnel should report to their #CI Element, Supporting #MDCO
 - Failure to report may result in judicial and/or administrative action
 - Persons subject to #UCMJ may be subject to punitive action under Article 92 UCMJ.
 - Report threats without delay to the #FSO or Supervisor
 - Civilian Employees and Contractors failure to report may result in disciplinary action
-- Non-DoD civilians who fail to report may face sanctions as outlined in their facilities #SIP 
+- Non-DoD civilians who fail to report may face sanctions as outlined in their facility's #SIP 
 
 ### Storing Information 
 1. Store information in appropriate secure locations and facilities:
-- U.S. Military or goverment site
+- U.S. Military or government site
 - U.S. Embassy
 - U.S. Federal law enforcement office
 - Cleared contractor facilities
@@ -252,9 +252,9 @@ remember: It is not your job to investigate, but it is your responsibility to re
 p: May cause individuals to experience unexplained sensory events coupled with physical symptoms including: 
 
 - some combination of sound, pressure, heat
-- unxexplained physical discomfort such as pain, nausea, and disequilibrium
+- unexplained physical discomfort such as pain, nausea, and disequilibrium
 
-### Sytmptoms 
+### Symptoms 
 - headache
 - pain
 - nausea
@@ -263,7 +263,7 @@ p: May cause individuals to experience unexplained sensory events coupled with p
 
 p: Some reported a clear area of effect, where one can move out of the sensation. If you believe you have or are experiencing #AHI:
 
-- Immediately remove yoruself, coworkers, and family members from the area
+- Immediately remove yourself, coworkers, and family members from the area
 - Seek any necessary medical attention
 - Report the event
 
@@ -271,23 +271,23 @@ p: Some reported a clear area of effect, where one can move out of the sensation
 - Are not fully understood
 - Are a mandatory reportable #CI anomaly
 - Can occur worldwide
-- Events are rare early reporting is vital to perations, investigations, and speedy recovery.
-- #AHI must be reported to #COC, #SO and #CI element where voluntary debriefing is extrememly valuable
+- Events are rare; early reporting is vital to operations, investigations, and speedy recovery.
+- #AHI must be reported to #COC, #SO and #CI element where voluntary debriefing is extremely valuable
 
 ## Penalties
 - Fines
-- Up to life inprisonment
+- Up to life imprisonment
 - In some cases the death penalty
 
 ## Theft of Trade Secrets
 - $500,000 fine and/or not more than 15 years in Federal prison for individuals
-- A fine of not more than $10,000,000 
+- A fine of not more than $10,000,000 for organizations
 
 ### For Personal Gain
 - Individuals may be fined, and/or imprisonment up to 10 years
 - Organizations could face fines up to $5,000,000 
 
-notice: A DCSA Certificate of Completion verifies course completion and awareness of reporting standards. It does not confer security clearance, official DoD endorsement, or operational access to any real facility. Stating that line plainly keeps both the published package and the simulations credible and above board.
+notice: A DCSA Certificate of Completion verifies course completion and awareness of reporting standards. It does not confer security clearance, official DoD endorsement, or operational access to any real facility.
 
 link[DoD CIAR Training]: https://securityawareness.dcsa.mil/
 ::END:MAIN
@@ -366,5 +366,4 @@ date: 2026-12-30T22:07:00.609Z
 copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 sha256: 2G4B4cSw2VfqANJHJFe8BYinLsnCDB2QBctFtOslQb4=
 ::end:om:security:date:49213930875005749067
-#quinn > 
 ::END:MARKERS
