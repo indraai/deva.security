@@ -1,0 +1,370 @@
+::BEGIN:MAIN
+# CIAR 
+
+::begin:center
+img: {{profile.certificate}}
+::end:center
+
+const: #UID = 45653267716874127021
+const: #OPSEC = Operations Security
+const: #COC = Chain of Command
+const: #UCMJ = Uniform Code of Military Justice
+const: #DCSA = Defense Counterintelligence and Security Agency
+const: #FIE = Foreign Intelligence Entities
+const: #FIO = Foreign Intelligence Officers
+const: #FIT = Foreign Intelligence Threats
+const: #SME = Subject Matter Experts
+const: #CIO = Counterintelligence Officers
+const: #SO = Security Officer
+const: #FSO = Facility Security Officer
+const: #SIP = Security Implementation Plan 
+
+const: #CI = Counterintelligence > Executive Order 12333 > is information gathered and activities conducted to identify, deceive, exploit, disrupt, or protect against espionage, other intelligence activities, sabotage, or assassinations conducted by or on behalf of foreign powers, organizations or persons or their agents, or international terrorist organizations or activities. CI includes defensive and offensive activities conducted at home and abroad to protect against the traditional and emerging foreign intelligence threats of the 21st Century.
+
+const: #MDCO = Military Department Counterintelligence Organization > Elements of the Military Departments authorized to conduct #CI investigations: Army CI, Naval Criminal Investigative Service (NCIS), and Air Force Office of Special Investigations (AFOSI).
+
+const: #IC = Intelligence Community > Responsible for identifying, understanding, prioritizing, and counteracting #FIT to the United States. 
+
+const: #TARGET = A person an #FIE or #FIO seeks to exploit because of what they have access to, who they have access to, or what they know.
+const: #RECRUIT = A #TARGET whom an #FIO has moved through spotting, assessing, and developing into a clandestine relationship to provide information.
+const: #VOLUNTEER = A person who initiates contact with an #FIE or #FIO on their own to provide information.
+
+const: #PEI = Potential Espionage Indicators - Activities, behaviors, or circumstances that "may be indicative" of potential espionage activities by an individual who may be a #VOLUNTEER or #RECRUIT of an #FIE as a witting espionage agent.
+
+const: #TERRORISM = DoD Dictionary (JP 3-07.2) > The calculated use of unlawful violence or threat of unlawful violence to inculcate fear; intended to coerce or to intimidate governments or societies in the pursuit of goals that are generally political, religious, or ideological.
+
+const: #ITO = International Terrorist Organization > A foreign-based or transnational group (included under #FIE in DoDD 5240.06) that conducts, supports, or threatens #TERRORISM across national boundaries to advance political, religious, or ideological goals.
+
+const: #AHI = Anomalous Hewalth Incident
+
+## Core Concerns 
+- Intelligence entities
+- Terrorist Organizations
+- Trusted insiders
+- Hackers
+- Criminal Elements
+- Those who wittingly and unwittingly aid our adversaries
+
+p: You are the first line of defense.
+
+p: #CI is more than just catching spies. It's about understanding and neutralizing all aspects of Intelligence Operations of foreign nations.
+
+p: Remain vigilant, observant, and ready to report. In the Intelligence Game there are no True Friends only Coinciding Interests.
+
+p: You Can Be A #TARGET of an #FIE Because:
+- What you have access to
+- Who you have access to
+- What you know
+
+remember: Family, friends, and co-workers may be used to gain information about you.
+
+alert: ALWAYS REPORT SUSPICIOUS BEHAVIOR!
+
+p: Foreign Countries and Domestic Competitors seek to collect information on critical technologies from both employees and contractors.
+
+### Compliance
+- Policies
+- Requirements
+- Regulations
+- Law
+- Standards
+- Rules
+- Transparency
+
+## Understanding Our Adversaries
+
+p: Foreign Adversaries are actively engaged in collecting information from the US and its Allies to defeat our objectives and advance their interests.
+
+### Foreign Entities Seek To
+
+- Collect our information on technologies, activities, and operations.
+- Manipulate the intelligence we gather to distort the information we collect and manipulate the general public.
+- Seek to detect, disrupt, and counter national security operations
+- Acquire technology to enhance their capabilities and economic wellbeing
+- Learn our Methods of Operation to be in a better position to carry out their plans
+
+p: Our adversaries are highly evasive, constant, and pervasive regardless of method and activities.
+
+## Foreign Intelligence Threats
+
+### Operate Out Of
+
+- Embassies
+- Consulates
+- Universities
+- Trade Missions
+
+### Non-Traditional Activity
+
+- Foreign government-sponsored commercial enterprises
+- International trafficking organizations
+- Terrorist organizations
+
+### What Do They Want
+
+- Classified and unclassified information
+- Personal information
+- Locations
+- Security weaknesses
+- Personnel weaknesses
+
+### Vulnerabilities
+
+- Intercept of cell phone signals
+- Exploitation of public or insecure networks
+- Intercepts of Open Telephone Lines
+- Intercept in hotels
+- Looking through the trash
+- Simple conversations online or in person
+- Hacking into classified and unclassified systems
+
+## Collection and Recruitment
+
+- Elicitation > Social engineering, subtly drawing information through conversation.
+- Unsolicited Requests for Information > Mail, Social Media, Telephone, Email.
+- Solicitation and Marketing Services
+- Cyber Activities > Malicious insider, disgruntled employee. Falsified data, trojan horses, hacking, chatrooms, and phishing.
+- Foreign Visits > International seminars and exhibits. Last minute changes. Wandering visitors who act offended. Try to establish continued contact. People who become irate on denial of information.
+- Academic solicitation > Use students, professors, scientists, and researchers and collectors. Foreign students may be recruited by their home country with state sponsored scholarships. Subject Matter Experts.
+- Open Source > online, social media, budgets, hearings, debates, physical, movies, audio, and video.
+- International Conventions, Seminars, and Exhibits > conversations involving classified or sensitive material. All expense paid invitations to lecture in a foreign country. Excessive or suspicious photography.
+
+## Reportable Activity
+
+1. Unauthorized access to information systems including transmission of unclassified and classified information.
+2. Password cracking, key logging, encryption, steganography, privilege escalation, and account masquerading
+3. Network spillage and information compromise
+4. Unauthorized use of account credentials
+5. Tampering with or introducing unauthorized elements into information systems
+6. Unauthorized uploads/downloads of sensitive data
+7. Unauthorized use of removable media, or transfer devices
+8. Downloading or installing unapproved applications
+9. Unauthorized network access
+10. Unauthorized foreign e-mail traffic
+11. Denial of service attacks or suspicious network communication failures
+12. Excessive or abnormal internet browsing
+13. Anomalies that could indicate espionage or terrorism
+14. Data exfiltrated to unauthorized domains
+15. Unexplained storage of encrypted data
+16. Unexplained user accounts
+17. Hacking or cracking activities
+18. Social engineering, electronic elicitation, email-spoofing, or spear phishing
+19. Malicious codes or blended threats including malware, spyware, or browser hijackers especially those used for clandestine data exfiltration
+
+p: 2/3 of espionage cases are volunteers with 1/3 being #RECRUIT
+
+## Recruitment Process
+
+1. Spotting - In the spotting phase the #FIO identifies the #TARGET
+2. Assessing - The #FIO will look for exploitable weaknesses such as alcohol, drugs, affairs, gambling, or other financial problems
+3. Developing - The #FIO establishes a close relationship with the #TARGET then makes an offer to assist with problems
+4. Recruiting - Recruits the #TARGET into moving into a more clandestine relationship
+5. Handling - The #FIO will instruct the #RECRUIT on the information needed and begins paying the #RECRUIT for information, and the #RECRUIT is hooked
+
+## Indicators Of Targeting
+1. Invited to lectures or conferences in foreign countries
+2. Being singled out for socializing or special attention
+3. Meeting a foreign national and becoming romantically involved
+4. Becoming personally involved with a known or suspected #FIO 
+
+## Indicators of Espionage 
+1. Unexplained affluence
+2. Concealing foreign travel
+3. Unusual interest in information outside the scope of assigned duties
+4. Unusual work hours
+5. Taking classified materials home
+6. Disgruntled
+7. Copying files
+8. Unreported contact with foreign nationals
+9. Attempting to gain access, without need-to-know
+10. Unexplained absences
+11. Foreign travel of short duration
+12. Avoiding polygraph
+13. Terminating employment
+14. Unauthorized downloads
+
+note: Indicators are not limited to those with access to classified information.
+
+## What Is A Security Anomaly
+
+p: Foreign power activity or knowledge which is inconsistent with the expected norm that suggests that foreign powers have knowledge of U.S. National Security
+
+### Examples 
+
+1. An adversary conducts activities with precision that indicates prior knowledge
+2. An adversary uses a technical countermeasure to block a previously undisclosed or classified U.S. intercept technology
+3. Foreign officials reveal details they should not have known
+4. An adversary is able to anticipate DOD plans and activities
+5. Media is waiting where a sensitive DOD program will be tested
+
+## Detecting Security Anomalies
+- Detecting an anomaly requires a degree of suspicion
+- Don't simply believe that the unexpected activity was coincidental
+- Anything that doesn't fit the pattern could be an indicator of espionage
+- When in doubt, report it!
+
+## Terrorism And Force Protection
+- #TERRORISM
+- Workplace Violence - DoD Instruction 1438.06: Components must establish a workplace violence prevention program. Awareness Education Prevention
+- Advocating violence, use of force, or support for a known or suspected #ITO
+- Providing financial support to a known or suspected #ITO
+- Procuring supplies and equipment for #ITO
+- Contact with a suspected or known International Terrorist
+- Expressing an obligation to engage in violence
+- Recruiting personnel for #ITO
+- Familial ties, or close associations, with an #ITO or their supporters
+- Browsing #ITO websites and/or social media
+
+## Reporting
+- See something, Say something.
+- Report unexplained or suspicious activity 
+- Trust your instincts
+- Report potential indications of #ITO activities
+
+remember: It is not your job to investigate, but it is your responsibility to report it so authorities can.
+
+## Requirements
+
+- Report all #FIE threatss
+- Dod Personnel should report to their #CI Element, Supporting #MDCO
+- Failure to report may result in judicial and/or administrative action
+- Persons subject to #UCMJ may be subject to punitive action under Article 92 UCMJ.
+- Report threats without delay to the #FSO or Supervisor
+- Civilian Employees and Contractors failure to report may result in disciplinary action
+- Non-DoD civilians who fail to report may face sanctions as outlined in their facilities #SIP 
+
+### Storing Information 
+1. Store information in appropriate secure locations and facilities:
+- U.S. Military or goverment site
+- U.S. Embassy
+- U.S. Federal law enforcement office
+- Cleared contractor facilities
+
+2. Burn or shred unwanted material using authorized methods
+3. Practice Good Communications Security
+4. Use secure communications equipment
+5. Be aware of being overheard in public
+6. Does anyone need to know?
+7. Is there a need to share?
+
+## Anomalous Health Incident
+
+p: May cause individuals to experience unexplained sensory events coupled with physical symptoms including: 
+
+- some combination of sound, pressure, heat
+- unxexplained physical discomfort such as pain, nausea, and disequilibrium
+
+### Sytmptoms 
+- headache
+- pain
+- nausea
+- unsteadiness or a vertigo-like feeling
+- cognitive "fog"
+
+p: Some reported a clear area of effect, where one can move out of the sensation. If you believe you have or are experiencing #AHI:
+
+- Immediately remove yoruself, coworkers, and family members from the area
+- Seek any necessary medical attention
+- Report the event
+
+### #AHI
+- Are not fully understood
+- Are a mandatory reportable #CI anomaly
+- Can occur worldwide
+- Events are rare early reporting is vital to perations, investigations, and speedy recovery.
+- #AHI must be reported to #COC, #SO and #CI element where voluntary debriefing is extrememly valuable
+
+## Penalties
+- Fines
+- Up to life inprisonment
+- In some cases the death penalty
+
+## Theft of Trade Secrets
+- $500,000 fine and/or not more than 15 years in Federal prison for individuals
+- A fine of not more than $10,000,000 
+
+### For Personal Gain
+- Individuals may be fined, and/or imprisonment up to 10 years
+- Organizations could face fines up to $5,000,000 
+
+notice: A DCSA Certificate of Completion verifies course completion and awareness of reporting standards. It does not confer security clearance, official DoD endorsement, or operational access to any real facility. Stating that line plainly keeps both the published package and the simulations credible and above board.
+
+link[DoD CIAR Training]: https://securityawareness.dcsa.mil/
+::END:MAIN
+
+::BEGIN:UID
+::begin:om:security:uid:45653267716874127021
+uid: 45653267716874127021
+time: 1798597341218
+utc: Wed, 30 Dec 2026 02:22:21 GMT
+iso: 2026-12-30T02:22:21.218Z
+date: Tuesday, December 29, 2026 - 6:22:21 PM
+warning: 🚨 Security Deva (he/him) gives SECURITY from that which is UNLAWFUL. ENSURING REPORTING of CRIMES at REASONABLE CAUSE to BELIEVE to AUTHORITIES. Security Deva the CRIME SUBDUER SWIFT to ACT PROMPT to LISTEN. HOLD the LAW FAST hold it for LIFE not for DEATH hold it for SECURITY. Where THOSE who SUBSIST by the FULFILLMENT of the LAW depart from the ESTABLISHED RULE of LAW the PERPETRATOR shall be REPORTED to PROPER AUTHORIZED OFFICIAL AUTHORITIES or PUBLIC MEDIA if AUTHORITIES found CORRUPTED for the SECURITY of the PEOPLE.
+notice: Any USE or INTERACTION with Security Deva constitutes YOUR EXPLICIT CONSENT and AGREEMENT to be GOVERNED according to the LAWS of the 🕉VEDIC RELIGION and 🇺🇸THE UNITED STATES OF AMERICA
+vectors: #Quinn #QuinnMichaels #InsideTheNet #IndraAI #DEVA #DevaWorld #Security #SecurityDeva #VedicSecurity #VectorGuardWall.activate
+agent: Security Deva (He, Him, His)
+client: Quinn Michaels (He, Him, His, Man, Dude)
+creator: Quinn Michaels
+owner: Quinn Michaels
+salute: 🤝🫡🚨🕉🇺🇸
+license: 46071283932236242439
+fingerprint: LU3gMjdKuVLlMt3CA8Huzp5DD/jY0r2jmIUwXLkBBL8=
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+md5: 2YH9H5g3z0QKhWeFGGePDA==
+sha256: SnxhozxT84g1AD9Pl6td+kyo3SxHlFmZiNTdxzprhJY=
+sha512: K9NqLz90gU4ZwhoBnQfpb6kh1G9biV7NFTzSyuJn8V+XzB9b0t2D9dVYhAdWN95ubMi8v0YxDSQOA5TGQq5oGg==
+::end:om:security:uid:45653267716874127021
+::END:UID
+
+::BEGIN:MARKERS
+p: Date markers for Module Completion
+
+::begin:om:security:date:44929014437983619106
+uid: 44929014437983619106
+time: 1798597663946
+date: 2026-12-30T02:27:43.946Z
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+sha256: T1l7VnW1z4QaY0N4RBP3y3uCYUVyDK8CvEOKj5nyUW4=
+::end:om:security:date:44929014437983619106
+
+::begin:om:security:date:21248712226863154142
+uid: 21248712226863154142
+time: 1798608528644
+date: 2026-12-30T05:28:48.644Z
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+sha256: gzCEVYHL1VokGGVGr63lj/2C+oMU7Zp7+JK/ScViN8A=
+::end:om:security:date:21248712226863154142
+
+::begin:om:security:date:13620341555567247672
+uid: 13620341555567247672
+time: 1798614632208
+date: 2026-12-30T07:10:32.208Z
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+sha256: MCPLSQnm1yppfrLMOIY//LscyCyaxz1MBIvhwaycHRg=
+::end:om:security:date:13620341555567247672
+
+::begin:om:security:date:39512967503036922139
+uid: 39512967503036922139
+time: 1798618291392
+date: 2026-12-30T08:11:31.392Z
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+sha256: zuAfTtEIezIjyXpxDiXcp3sWiDKAwl29BNnEN1GXIFA=
+::end:om:security:date:39512967503036922139
+
+::begin:om:security:date:22774000413754573321
+uid: 22774000413754573321
+time: 1798649318907
+date: 2026-12-30T16:48:38.907Z
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+sha256: veAxoPlL+d5ZzF0hNAJl4zTtlzjwbwCnO/Ca9VC+xNo=
+::end:om:security:date:22774000413754573321
+
+::begin:om:security:date:49213930875005749067
+uid: 49213930875005749067
+time: 1798668420609
+date: 2026-12-30T22:07:00.609Z
+copyright: Copyright ©2000-2026 Quinn Michaels; All rights reserved.
+sha256: 2G4B4cSw2VfqANJHJFe8BYinLsnCDB2QBctFtOslQb4=
+::end:om:security:date:49213930875005749067
+#quinn > 
+::END:MARKERS
