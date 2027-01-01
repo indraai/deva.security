@@ -6,6 +6,9 @@ img: {{profile.certificate}}
 ::end:center
 
 const: #UID = 45653267716874127021
+const: #NCIS = Naval Criminal Investigative Service
+const: #ACIC = Army Counterintelligence Command
+const: #AFOSI = Air Force Office of Special Investigations
 const: #OPSEC = Operations Security
 const: #COC = Chain of Command
 const: #UCMJ = Uniform Code of Military Justice
@@ -21,7 +24,7 @@ const: #SIP = Security Implementation Plan
 
 const: #CI = Counterintelligence > Executive Order 12333 > is information gathered and activities conducted to identify, deceive, exploit, disrupt, or protect against espionage, other intelligence activities, sabotage, or assassinations conducted by or on behalf of foreign powers, organizations or persons or their agents, or international terrorist organizations or activities. CI includes defensive and offensive activities conducted at home and abroad to protect against the traditional and emerging foreign intelligence threats of the 21st Century.
 
-const: #MDCO = Military Department Counterintelligence Organization > Elements of the Military Departments authorized to conduct #CI investigations: Army CI, Naval Criminal Investigative Service (NCIS), and Air Force Office of Special Investigations (AFOSI).
+const: #MDCO = Military Department Counterintelligence Organization > Elements of the Military Departments authorized to conduct #CI investigations: Army CI (#ACIC), Naval Criminal Investigative Service (#NCIS), and Air Force Office of Special Investigations (#AFOSI).
 
 const: #IC = Intelligence Community > Responsible for identifying, understanding, prioritizing, and counteracting #FIT to the United States. 
 
